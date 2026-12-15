@@ -1,4 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // ==========================================
+  // Section 01: Slideshow (10 រូបភាព) + ភ្លេង
+  // ==========================================
+  const sliderViewport = document.getElementById("sliderViewport");
   const slidesTrack = document.getElementById("slidesTrack");
   const slideItems = slidesTrack ? Array.from(slidesTrack.querySelectorAll(".slide-item")) : [];
   const slideCounter = document.getElementById("slideCounter");
@@ -91,6 +95,34 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // អូសឆ្វេង/ស្តាំលើ Slide Viewport
+  if (sliderViewport) {
+    let touchStartX = 0;
+    sliderViewport.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      },
+      { passive: true }
+    );
+    sliderViewport.addEventListener(
+      "touchend",
+      (e) => {
+        const diffX = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diffX) > 40) {
+          if (diffX < 0) {
+            renderSlide(currentSlide + 1);
+          } else {
+            renderSlide(currentSlide - 1);
+          }
+          startAutoSlide();
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  // ប៊ូតុងបើក/បិទភ្លេង
   if (musicBtn && bgMusic) {
     let musicOn = false;
     musicBtn.addEventListener("click", async () => {
@@ -105,6 +137,8 @@ document.addEventListener("DOMContentLoaded", () => {
           musicBtn.textContent = "🎵 បើកភ្លេង";
         }
       } catch (e) {
+        musicOn = false;
+        musicBtn.textContent = "🎵 បើកភ្លេង";
         console.warn("Audio play blocked or missing file:", e);
       }
     });
@@ -113,8 +147,11 @@ document.addEventListener("DOMContentLoaded", () => {
   renderSlide(0);
   startAutoSlide();
 
-  // Section 3: 23-page flipbook helper
+  // ==========================================
+  // Section 03: សៀវភៅរូបភាព ២៣ សន្លឹក (books/)
+  // ==========================================
   const totalPages = 23;
+  const bookSheet = document.getElementById("bookSheet");
   const bookPageImg = document.getElementById("bookPageImg");
   const bookBadge = document.getElementById("bookBadge");
   const bookFileHint = document.getElementById("bookFileHint");
@@ -130,21 +167,42 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderBookPage(pageNum) {
     currentPage = Math.max(1, Math.min(totalPages, pageNum));
     const padded = String(currentPage).padStart(2, "0");
-    const imgPath = `images/book-${padded}.jpg`;
+    const imgPath = `books/book-${padded}.jpg`;
 
     if (bookPageImg) {
+      bookPageImg.onerror = () => {
+        // សាកល្បង fallback ទៅ .JPG ប្រសិនបើ .jpg មិនឃើញ
+        if (bookPageImg.src.endsWith(`.jpg`)) {
+          bookPageImg.src = `books/book-${padded}.JPG`;
+        } else {
+          bookPageImg.onerror = null;
+        }
+      };
       bookPageImg.src = imgPath;
-      bookPageImg.alt = `សន្លឹកទី ${currentPage}`;
+      bookPageImg.alt = `សន្លឹកទី ${padded}`;
     }
+
     if (bookBadge) bookBadge.textContent = `សន្លឹកទី ${padded} / ${totalPages}`;
     if (bookIndicator) bookIndicator.textContent = `${padded} / ${totalPages}`;
     if (bookFileHint) bookFileHint.textContent = imgPath;
-    if (bookPageTitle) bookPageTitle.textContent = `សន្លឹកទី ${padded}៖ ប្រាសាទបាយ័ន`;
+    if (bookPageTitle) {
+      bookPageTitle.textContent =
+        currentPage === 1
+          ? `សន្លឹកទី ${padded}៖ គម្របសៀវភៅប្រាសាទបាយ័ន`
+          : `សន្លឹកទី ${padded}៖ ប្រាសាទបាយ័ន`;
+    }
     if (pageSelect) pageSelect.value = String(currentPage);
+
+    if (prevPageBtn) prevPageBtn.disabled = currentPage <= 1;
+    if (nextPageBtn) nextPageBtn.disabled = currentPage >= totalPages;
 
     if (bookThumbsStrip) {
       Array.from(bookThumbsStrip.children).forEach((btn, idx) => {
-        btn.classList.toggle("active", idx + 1 === currentPage);
+        const isActive = idx + 1 === currentPage;
+        btn.classList.toggle("active", isActive);
+        if (isActive) {
+          btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
       });
     }
   }
@@ -170,6 +228,7 @@ document.addEventListener("DOMContentLoaded", () => {
       thumbBtn.type = "button";
       thumbBtn.className = "thumb-item" + (p === 1 ? " active" : "");
       thumbBtn.textContent = padded;
+      thumbBtn.setAttribute("aria-label", `ទៅកាន់សន្លឹកទី ${padded}`);
       thumbBtn.addEventListener("click", () => renderBookPage(p));
       bookThumbsStrip.appendChild(thumbBtn);
     }
@@ -180,6 +239,32 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   if (nextPageBtn) {
     nextPageBtn.addEventListener("click", () => renderBookPage(currentPage + 1));
+  }
+
+  // អូសឆ្វេង/ស្តាំលើសន្លឹកសៀវភៅ
+  if (bookSheet) {
+    let bookTouchStartX = 0;
+    bookSheet.addEventListener(
+      "touchstart",
+      (e) => {
+        bookTouchStartX = e.changedTouches[0].screenX;
+      },
+      { passive: true }
+    );
+    bookSheet.addEventListener(
+      "touchend",
+      (e) => {
+        const diffX = e.changedTouches[0].screenX - bookTouchStartX;
+        if (Math.abs(diffX) > 40) {
+          if (diffX < 0) {
+            renderBookPage(currentPage + 1);
+          } else {
+            renderBookPage(currentPage - 1);
+          }
+        }
+      },
+      { passive: true }
+    );
   }
 
   renderBookPage(1);
