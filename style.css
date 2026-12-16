@@ -298,6 +298,10 @@ body {
 }
 
 .ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   background: var(--bg-elevated);
   color: var(--text-main);
   border: 1px solid var(--border-soft);
@@ -473,12 +477,17 @@ body {
   transition: 0.2s ease;
 }
 
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .btn-primary {
   background: var(--accent);
   color: #0f172a;
 }
 
-.btn-primary:hover {
+.btn-primary:hover:not(:disabled) {
   background: var(--accent-hover);
 }
 
@@ -488,27 +497,11 @@ body {
   border: 1px solid var(--border-soft);
 }
 
-.btn-secondary:hover {
+.btn-secondary:hover:not(:disabled) {
   border-color: var(--accent);
   color: var(--accent);
 }
 
-@media (min-width: 720px) {
-  .banner-inner {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .book-controls {
-    grid-template-columns: auto 1fr auto;
-  }
-
-  .jump-box {
-    grid-column: auto;
-    justify-content: center;
-  }
-}
 .book-thumbs-strip {
   display: flex;
   gap: 8px;
@@ -545,4 +538,21 @@ body {
   background: var(--accent);
   color: #0f172a;
   border-color: var(--accent);
+}
+
+@media (min-width: 720px) {
+  .banner-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .book-controls {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .jump-box {
+    grid-column: auto;
+    justify-content: center;
+  }
 }

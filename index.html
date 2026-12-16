@@ -10,7 +10,7 @@
   <meta property="og:url" content="https://vsl320533.github.io/Bayon-Slide-temple/" />
   <meta property="og:title" content="Bayon-Slide Temple - ប្រាសាទបាយ័ន" />
   <meta property="og:description" content="ទស្សនាប្រាសាទបាយ័ន តាមរយៈ Slide ១០ រូប វីដេអូខ្លី និងសៀវភៅរូបភាព ២៣ សន្លឹកលើទូរសព្ទ។" />
-  <meta property="og:image" content="https://vsl320533.github.io/Bayon-Slide-temple/images/bayon-01.jpg" />
+  <meta property="og:image" content="https://vsl320533.github.io/Bayon-Slide-temple/bayon-01.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -140,7 +140,7 @@
     </section>
 
     <!-- ឯកសារភ្លេង -->
-    <audio id="bgMusic" loop>
+    <audio id="bgMusic" loop preload="none">
       <source src="audio.mp3" type="audio/mpeg" />
     </audio>
 
@@ -156,7 +156,7 @@
 
       <div class="short-video-card">
         <div class="video-frame">
-          <video id="bayonShortVideo" controls playsinline preload="metadata" poster="images/bayon-01.jpg">
+          <video id="bayonShortVideo" controls playsinline preload="metadata" poster="bayon-01.jpg">
             <source src="bayon_temple.mp4" type="video/mp4" />
             កម្មវិធីរុករករបស់អ្នកមិនគាំទ្រការចាក់វីដេអូ HTML5 ទេ។
           </video>
@@ -168,7 +168,7 @@
       </div>
     </section>
 
-    <!-- Section 3: សៀវភៅរូបភាព ២៣ សន្លឹក (គ្រប់ ២៣ ប្រអប់) -->
+    <!-- Section 3: សៀវភៅរូបភាព ២៣ សន្លឹក -->
     <section class="panel" id="section-book">
       <div class="panel-head">
         <div>
@@ -182,11 +182,11 @@
         <div class="book-sheet" id="bookSheet">
           <div class="sheet-top">
             <span class="sheet-badge" id="bookBadge">សន្លឹកទី 01 / 23</span>
-            <span class="sheet-side" id="bookFileHint">books/book-01.jpg</span>
+            <span class="sheet-side" id="bookFileHint">book-01.jpg</span>
           </div>
 
           <div class="sheet-visual">
-            <img id="bookPageImg" src="books/book-01.jpg" alt="សន្លឹកទី ១" />
+            <img id="bookPageImg" src="book-01.jpg" alt="សន្លឹកទី ១" />
           </div>
 
           <div class="sheet-info">
@@ -204,7 +204,6 @@
           <button type="button" class="btn btn-primary" id="nextPageBtn">សន្លឹកបន្ទាប់ →</button>
         </div>
 
-        <!-- ប្រអប់រមូរជ្រើសរើសទាំង ២៣ សន្លឹក ងាយស្រួលបញ្ចូល និងពិនិត្យរូប -->
         <div class="book-thumbs-strip" id="bookThumbsStrip" aria-label="បញ្ជីសន្លឹកទាំង ២៣"></div>
 
         <div class="controls">
