@@ -173,7 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
       bookPageImg.onerror = () => {
         // សាកល្បង fallback ទៅ .JPG ប្រសិនបើ .jpg មិនឃើញ
         if (bookPageImg.src.endsWith(`.jpg`)) {
-          bookPageImg.src = `books/book-${padded}.JPG`;
+          bookPageImg.src = `book-${padded}.JPG`;
         } else {
           bookPageImg.onerror = null;
         }
